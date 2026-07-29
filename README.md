@@ -6,9 +6,34 @@
 
 Hey 👋, welcome to the repo of my personal website built with [Hugo](https://gohugo.io)! It uses the [Congo](https://git.io/hugo-congo) Hugo theme and is deployed on [statichost.eu](https://statichost.eu) 🇪🇺.
 
+## Requirements
+
+- Linux (cause I like [long options](https://matklad.github.io/2025/03/21/use-long-options-in-scripts.html))
+- Make
+- Docker
+- Internet 🙃
+
 ## Running Locally
 
-To see your changes, first check that Hugo is installed by running `hugo version`, and then start the Hugo server with `hugo server` (you can also add the `-D` flag to enable drafts, but I never seem to be using them), then go to the shown localhost link (which has live reload!). Refer [here](https://gohugo.io/getting-started/quick-start) for more Hugo documentation.
+To see your changes with the same Hugo image used by statichost, run:
+
+```sh
+make serve
+```
+
+Then open <http://localhost:1313>. You can pass Hugo server flags through `HUGO_ARGS`, for example:
+
+```sh
+make serve HUGO_ARGS=-D
+```
+
+To build the production output locally in the same container image, run:
+
+```sh
+make build
+```
+
+The container image is read from [statichost.yml](/statichost.yml), and both local builds and statichost run [scripts/build.sh](/scripts/build.sh). This keeps the Hugo version, Go version, build flags, and dependency verification path aligned.
 
 ## Deploying
 
@@ -16,18 +41,27 @@ To build the site and deploy it to [adam.sr](https://adam.sr) using [statichost.
 
 Statichost uses the build config specified in the [statichost.yml](/statichost.yml) file. In essence, statichost takes a Docker image (note that Congo requires an _extended_ Hugo version along with go and git, see [here](https://hugomods.com/docs/docker/#image-tags)), a build command, and an output directory, and runs the build command in that docker image, and then deploys the static files from the build directory.
 
-Note that in my case, since I use [Congo as a Hugo module](https://jpanther.github.io/congo/docs/installation/#install-using-hugo), I go for a full clean of the hugo module cache in my build command using [`hugo mod clean`](https://gohugo.io/commands/hugo_mod_clean/), and then fetch the last version of Congo which I tested using [`hugo mod get ${url-of-congo}@${specific-version-of-congo}`](https://gohugo.io/commands/hugo_mod_get/).
+Note that in my case, since I use [Congo as a Hugo module](https://jpanther.github.io/congo/docs/installation/#install-using-hugo), the Congo version is pinned in [go.mod](/go.mod) and verified through [go.sum](/go.sum). The build script invokes a bootstrap script that downloads and verifies those pinned modules before running Hugo.
 
 ## Debugging
 
-If Hugo fails to build the site and displays a warning message, try cleaning Hugo module cache by `hugo mod clean` and refetch the Congo module by `hugo mod get ${url-of-congo}@${specific-version-of-congo}`. Also check out [Congo repository](https://github.com/jpanther/congo) for Issues/help.
+If Hugo fails to build locally or on statichost, try `make build` first to (hopefully) reproduce the same issue with the same containerised configuration. If you need to inspect the build environment, run `make shell` to get a shell in the container. Also check out the [Congo repository](https://github.com/jpanther/congo) for issues and help; others often run into the same issue!
 
 ## Upgrading
 
-To upgrade the version of Congo, see the docs [here](https://jpanther.github.io/congo/docs/installation/#update-using-hugo) and make sure to read the [release notes of Congo](https://github.com/jpanther/congo/releases) for announcements and breaking changes.
+To upgrade the version of Congo, first see the docs [here](https://jpanther.github.io/congo/docs/installation/#update-using-hugo) and make sure to read the [release notes of Congo](https://github.com/jpanther/congo/releases) for announcements and breaking changes.
 
-Essentially, run `hugo mod get -u`, and then run the website and check it for breakage (I know, lack of tests). 
-Then, if everything looks good, update the new congo version in the statichost build command (`command: ...`) in the [statichost.yml](/statichost.yml) file. Lastly, commit everything and push!
+Then run:
+
+```sh
+make update-modules
+make build
+make serve
+```
+
+and check it for breakage (I know, lack of tests).
+Make sure to check the compatible Hugo versions for the given Congo release and adjust the Docker image of Hugo accordingly.
+Lastly, if everything looks good, commit the updated [go.mod](/go.mod), [go.sum](/go.sum), and potentially [statichost.yml](/statichost.yml) files and push!
 
 ## TODOs
 
