@@ -35,6 +35,14 @@ make build
 
 The container image is read from [statichost.yml](/statichost.yml), and both local builds and statichost run [scripts/build.sh](/scripts/build.sh). This keeps the Hugo version, Go version, build flags, and dependency verification path aligned.
 
+Local development commands like `make build`, `make serve`, `make shell`, and `make update-modules` share Go and Hugo module caches in the Docker volume `website-build-cache`. Modules downloaded by one command or worktree are reused by the others.
+
+If needed, the volume name can be overridden with `CACHE_VOLUME`. To clear the default cache, stop any container using the volume, then run:
+
+```sh
+docker volume rm website-build-cache
+```
+
 ## Deploying
 
 To build the site and deploy it to [adam.sr](https://adam.sr) using [statichost.eu](https://statichost.eu), simply push the changes to the main branch of the Codeberg repo! Behind the scenes, there is a [_forgejo_ webhook](https://forgejo.org/docs/latest/user/webhooks/#example) configured in the [settings of this repo](https://codeberg.org/adam/website/settings/hooks) that [notifies the statichost builder](https://www.statichost.eu/docs/webhooks/) to automatically build and deploy the site!
