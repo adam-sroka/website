@@ -21,21 +21,21 @@ To see your changes with the same Hugo image used by statichost, run:
 make serve
 ```
 
-Then open <http://localhost:1313>. You can pass Hugo server flags through `HUGO_ARGS`, for example:
+Then open <http://localhost:1313>. If you want to pass Hugo server flags, use `HUGO_ARGS`, for example:
 
 ```sh
 make serve HUGO_ARGS=-D
 ```
 
-To build the production output locally in the same container image, run:
+To create the production build of the site in the container image, run:
 
 ```sh
 make build
 ```
 
-The container image is read from [statichost.yml](/statichost.yml), and both local builds and statichost run [scripts/build.sh](/scripts/build.sh). This keeps the Hugo version, Go version, build flags, and dependency verification path aligned.
+The Hugo container image used for the site is defined in [statichost.yml](/statichost.yml). The site build script, [scripts/build.sh](/scripts/build.sh), is used for both local builds and by statichost. It runs other scripts to keep the Hugo version, Go version, build flags, and dependencies in sync.
 
-Local development commands like `make build`, `make serve`, `make shell`, and `make update-modules` share Go and Hugo module caches in the Docker volume `website-build-cache`. Modules downloaded by one command or worktree are reused by the others.
+For local development, `make` commands like `make build`, `make serve`, `make shell`, and `make update-modules` use the same Go and Hugo module cache in the container, so that modules downloaded by one command can be reused by other ones.
 
 If needed, the volume name can be overridden with `CACHE_VOLUME`. To clear the default cache, stop any container using the volume, then run:
 
