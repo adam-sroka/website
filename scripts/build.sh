@@ -3,4 +3,5 @@ set -eu
 
 sh ./scripts/bootstrap.sh
 sh ./scripts/clean.sh
-hugo --minify --environment production "$@"
+. ./scripts/hugo-flags.sh
+hugo --minify --environment production $HUGO_FLAGS "$@"
