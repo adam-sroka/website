@@ -1,0 +1,9 @@
+{{/*
+  TODO in the topic view (e.g. /topics/job/),
+  the icon links are above each feed post,
+  look into fixing it
+*/}}
+
+{{ if eq .Section "feed" }}
+  {{ partial "feed-links.html" . }}
+{{ end }}

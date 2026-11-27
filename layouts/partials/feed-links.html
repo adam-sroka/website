@@ -1,0 +1,26 @@
+<span class="mt-2 flex flex-wrap text-neutral-400 dark:text-neutral-500">
+  <a
+    class="px-1 transition-transform hover:scale-125
+      hover:text-primary-700 dark:hover:text-primary-400"
+    style="will-change:transform;"
+    href="{{ .RelPermalink }}"
+    aria-label="Permalink"
+    title="Permalink"
+  >
+    {{ partial "icon.html" "link" }}
+  </a>
+  {{ range $name, $url := .Params.syndication }}
+    <a
+      class="px-1 transition-transform hover:scale-125
+        hover:text-primary-700 dark:hover:text-primary-400"
+      style="will-change:transform;"
+      href="{{ $url | safeURL }}"
+      target="_blank"
+      aria-label="View on {{ $name | title }}"
+      title="View on {{ $name | title }}"
+      rel="noopener noreferrer"
+    >
+      {{ partial "icon.html" $name }}
+    </a>
+  {{ end }}
+</span>

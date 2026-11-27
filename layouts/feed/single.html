@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <article>
+    <header class="max-w-prose">
+      {{ with .Params.title }}
+        <h1 class="mb-8 mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ . }}</h1>
+      {{ end }}
+      <div class="mb-10 text-base text-neutral-500 dark:text-neutral-400">
+        {{ partial "article-meta.html" (dict "context" . "scope" "single") }}
+      </div>
+    </header>
+
+    <section class="prose mt-0 max-w-prose dark:prose-invert">
+      {{ .Content }}
+    </section>
+    {{ partial "feed-links.html" . }}
+  </article>
+{{ end }}

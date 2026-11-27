@@ -1,0 +1,3 @@
+a.rounded-md[href*="/topics/"]::before {
+  content: "#";
+}
