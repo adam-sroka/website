@@ -50,7 +50,7 @@ docker volume rm website-build-cache
 To create a new blank short-form social-media-styled post named `my-post` to the `/feed`, run:
 
 ```sh
-hugo new content feed/my-post/index.md
+hugo new content feed/my-post
 ```
 
 ## Deploying
