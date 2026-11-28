@@ -10,3 +10,9 @@ pagerSize = 10
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+[outputFormats.social]
+  mediaType = "text/plain"
+  baseName = "social"
+  isPlainText = true
+  notAlternative = true

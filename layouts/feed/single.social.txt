@@ -1,0 +1,31 @@
+{{- /* Custom feed output format template to generate social-media-compliant posts */ -}}
+
+{{- /* The limiting factor in terms of post length is Twi*tter, so use it's max post and URL length values  */ -}}
+{{- $maxPostLength := 280 -}}
+{{- $urlLength := 23 -}}
+
+{{- /* Apparently social-media don't play nicely with anchor/link text, so exclude it */ -}}
+{{- with findRE `(?m)(?:^|[^!])\[[^\]]*\]\([^)]*\)` .RawContent -}}
+  {{- $links := apply . "replaceRE" `^[^\[]` "" "." -}}
+  {{- errorf "%s: Anchor links are not supported on social-media, use bare URLs: %s" $.File.Path (delimit $links ", ") -}}
+{{- end -}}
+
+{{- $parts := slice (trim (htmlUnescape .Plain) "\n ") -}}
+{{- with .Params.topics -}}
+  {{- $parts = $parts | append (delimit (apply . "printf" "#%s" ".") " ") -}}
+{{- end -}}
+{{- $body := printf "%s\n\n" (delimit $parts "\n\n") -}}
+
+{{- $length := add (strings.RuneCount $body) $urlLength -}}
+{{- if gt $length $maxPostLength -}}
+  {{- errorf "%s: social post is %d characters, over %d" .File.Path $length $maxPostLength -}}
+{{- end -}}
+
+{{- /* Add a TODO reminder to manually attach files to the posts */ -}}
+{{- $todos := "" -}}
+{{- range findRESubmatch `!\[([^\]]*)\]\(([^)]*)\)` .RawContent -}}
+  {{- $todos = printf "%s[TODO attach %s, alt text: %q]\n" $todos (path.Join "content" $.File.Dir (index . 2)) (index . 1) -}}
+{{- end -}}
+
+{{- with $todos }}{{ . }}{{ "\n" }}{{ end -}}
+{{- $body }}{{ .Permalink -}}
