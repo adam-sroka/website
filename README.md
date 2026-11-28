@@ -43,6 +43,16 @@ If needed, the volume name can be overridden with `CACHE_VOLUME`. To clear the d
 docker volume rm website-build-cache
 ```
 
+## Writing Posts
+
+### Feed
+
+To create a new blank short-form social-media-styled post named `my-post` to the `/feed`, run:
+
+```sh
+hugo new content feed/my-post/index.md
+```
+
 ## Deploying
 
 To build the site and deploy it to [adam.sr](https://adam.sr) using [statichost.eu](https://statichost.eu), simply push the changes to the main branch of the Codeberg repo! Behind the scenes, there is a [_forgejo_ webhook](https://forgejo.org/docs/latest/user/webhooks/#example) configured in the [settings of this repo](https://codeberg.org/adam/website/settings/hooks) that [notifies the statichost builder](https://www.statichost.eu/docs/webhooks/) to automatically build and deploy the site!
