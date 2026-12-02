@@ -9,7 +9,7 @@ Hi there!
 
 I hope you're doing well, and staying strong despite winter slowly approaching ☃️. I'm just about managing in this London weather:
 
-![Weather forecast for London showing rain every day](./london_weather.png)
+![Weather forecast for London showing rain every day](london_weather.png)
 
 Regarding my blog, I finally managed to do a revamp of [my website](https://adam.sr) (so that posts are readable on phones too!), and published a post delving into the recent online claims that Macs keep a copy of every file you print forever, even if you delete it. Check it out if you're interested:
 
