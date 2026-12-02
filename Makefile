@@ -18,7 +18,7 @@ CONTAINER_RUN_INTERACTIVE = $(CONTAINER_RUN) \
 	--tty \
 	--publish 1313:1313
 
-.PHONY: build serve shell clean update-modules
+.PHONY: build serve shell clean clean-all update-modules
 
 build:
 	$(CONTAINER_RUN) $(HUGO_IMAGE) sh ./scripts/build.sh $(HUGO_ARGS)
@@ -31,6 +31,9 @@ shell:
 
 clean:
 	sh ./scripts/clean.sh
+
+clean-all:
+	sh ./scripts/clean-all.sh
 
 update-modules:
 	$(CONTAINER_RUN) $(HUGO_IMAGE) hugo mod get -u
