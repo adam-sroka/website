@@ -53,6 +53,10 @@ To create a new blank short-form social-media-styled post named `my-post` to the
 hugo new content feed/my-post
 ```
 
+Then, fill out the post, while making sure it's below 280 characters (including links and hashtags); just run `make build` to check, as the build will fail otherwise.
+
+Afterwards, commit and push the post up, then post it to whichever social media you deem worthy, and lastly update the `syndication` links to the URLs of those posts, and commit and push again.
+
 ## Deploying
 
 To build the site and deploy it to [adam.sr](https://adam.sr) using [statichost.eu](https://statichost.eu), simply push the changes to the main branch of the Codeberg repo! Behind the scenes, there is a [_forgejo_ webhook](https://forgejo.org/docs/latest/user/webhooks/#example) configured in the [settings of this repo](https://codeberg.org/adam/website/settings/hooks) that [notifies the statichost builder](https://www.statichost.eu/docs/webhooks/) to automatically build and deploy the site!
