@@ -2,7 +2,8 @@
 date: '2026-12-02T08:46:28Z'
 url: /aws
 topics: ["AWS", "JeffBezos", "SwoleJeff", "LinkedInTrash"]
-syndication: {}
+syndication:
+  linkedin: "https://www.linkedin.com/posts/adam-sroka_aws-jeffbezos-swolejeff-share-7533815669256171521-nOVr"
 ---
 
 ![Shitty AWS noob certificate](aws_dev_ass.jpg)
