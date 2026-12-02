@@ -8,6 +8,9 @@ defaultContentLanguage = "en"
 enableRobotsTXT = true
 pagerSize = 10
 
+[imaging]
+  quality = 90
+
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
