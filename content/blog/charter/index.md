@@ -6,7 +6,7 @@ summary: "How not to sink a chartered boat, 2024 edition."
 topics: ["sailing", "advice", "hobbies"]
 ---
 
-![Marina full of med-style docked sailboats](./marina.jpeg)
+![Marina full of med-style docked sailboats](marina.jpeg)
 
 This year, 2024, became the year in which my journey into the world of sailing reached another milestone — I've chartered a boat and skippered it myself! It was an amazing experience, and to my relief, a lot less things went wrong than I had anticipated[^1]. Despite of that, I had a fair share of "lesson learned" moments and thought that it'd be worthwhile to write down a bunch of these learnings. More specifically, I'll try to distill my experience of chartering a mid-thirty foot sailboat for a week in Croatia.
 
@@ -41,7 +41,7 @@ When it comes to lines, there are usually never enough, and even though it's usu
 
 In general, the equipment on charter boats is in quite a bad condition, so don't blindly trust it. In my case, one halyard tore at the top of the mast and just fell off, and since this happened with no load on it, I presume it must've been already chafing for quite a long time. Imagine hoisting someone up the mast just using that halyard, that could've ended up tragically.
 
-![Hand holding the end of a torn halyard that is significantly chafed](./halyard.jpeg "Imagine relying on this")
+![Hand holding the end of a torn halyard that is significantly chafed](halyard.jpeg "Imagine relying on this")
 
 Double check the accuracy of the depth sensor when in shallow water (e.g. measure it with a line of known length if you can) and don't blindly trust it when the mariner tells you that it is from keel or from the waterline. This was another lesson that I learned, which could've ended up quite badly.
 
@@ -55,7 +55,7 @@ The fuel gauge was showing completely full since the first day until the last on
 
 When taking over the boat, take a picture of the engine hours and the fuel tank gauge, then immediately go to refuel[^4] to check that you actually got the boat with a full tank and that the fuel gauge is working properly. 
 
-![Fuel gauge](./fuel.jpeg "Fuel gauge (right) when the tank was 73% full")
+![Fuel gauge](fuel.jpeg "Fuel gauge (right) when the tank was 73% full")
 
 ### 7. Understand the plumbing
 
@@ -71,7 +71,7 @@ Don't rely on the charts that come with your boat and get some good charts for y
 
 I was once navigating in a bay where the boat's chartplotter was showing the boat already on land, and we were tens of meters away. Also, the chartplotter's depth resolution in bays was useless for figuring out where to drop anchor — it's smallest depth contour was five meters. Thank goodness for the Navionics free trial!
 
-![Onboard chartplotter showing a bay with no depth contours](./chartplotter.jpeg "Anchoring with only this would be no fun")
+![Onboard chartplotter showing a bay with no depth contours](chartplotter.jpeg "Anchoring with only this would be no fun")
 
 ### 9. Bring your own anchor snubber
 
@@ -81,7 +81,7 @@ What you really want is an anchor snubber, which usually means a nylon line atta
 
 That's why I've bought a few chain hooks for common chain sizes, and I'll be bringing them with me for future charter trips. It cost me less than £40, and I think that they'll be simple to quickly put on (and also off later) for any crew member when anchoring, so that I can stay at the helm and reverse on the anchor without issues, and sleep better at night.
 
-![Four boat anchor chain hooks of different sizes](./hooks.jpeg "You most likely only need two or three of these")
+![Four boat anchor chain hooks of different sizes](hooks.jpeg "You most likely only need two or three of these")
 
 ### 10. Check your anchor rode
 
@@ -103,7 +103,7 @@ Without you being covered for damages that you cause to the charter bout, you th
 
 Lastly, charter companies often provide _Deposit insurance_, which reduces your refundable boat deposit if you pay a non-refundable fixed part. For example, if the refundable deposit is £2000, you'd pay a non-refundable £200 fee and reduce your refundable deposit to £200. In my mind, this can be a good deal that helps you sleep better at night, even more so considering how many charter companies try to charge you for damages that haven't actually been done by you!
 
-![A sailboat hitting another boat in the marina](./accident.jpeg "Accidents happen regularly in charter marinas")
+![A sailboat hitting another boat in the marina](accident.jpeg "Accidents happen regularly in charter marinas")
 
 And that's been it for the charter tips! I'm still finishing the post with the skipper tips, but once it's done, I'll link it from here 👇.
 

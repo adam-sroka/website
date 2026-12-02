@@ -24,7 +24,7 @@ sudo ls /var/spool/cups
 
 Then press enter, type your password[^1], and press enter again. If the output shows a bunch of files starting with `c` or `d` followed by numbers, e.g. `c00001` or `d00021-001`, as shown below, you're golden and ready to recover some of your previously printed files. If you don't see such files and want to find out why, read the next section.
 
-![Output of running `sudo ls /var/spool/cups` showing a bunch of files](./ls_cups.png)
+![Output of running `sudo ls /var/spool/cups` showing a bunch of files](ls_cups.png)
 
 To recover the files, I wrote a quick Python script that tries to retrieve the printed files and their info (e.g. name, time of printing). You can download it [here](https://codeberg.org/adam/mac-retrieve-printed-files/archive/main.zip) and check out [its repository on Codeberg](https://codeberg.org/adam/mac-retrieve-printed-files) (or [GitHub](https://github.com/adam-sroka/mac-retrieve-printed-files)).
 
@@ -36,7 +36,7 @@ sudo python retrieve_printed_files.py
 
 Then again, type in your password and press enter. This will attempt to create a new folder (shown below) with all retrieved files and a csv file with information about every file ever printed, even if the file itself could not be recovered.
 
-![Output folder after running the Python script, showing a couple of retrieved PDF files and the csv file](./retrieved_files.png)
+![Output folder after running the Python script, showing a couple of retrieved PDF files and the csv file](retrieved_files.png)
 
 You can look in the created `retrieved-printed-files` folder to check out the retrieved PDF files, and open the `all_retrieved_files_data.csv` to see information about all previously printed files, even if the actual files could not be recovered.
 
@@ -56,7 +56,7 @@ To recover the files, you can just copy the CUPS directory and add the correct e
 
 Before starting to parse the control files, a quick n' easy alternative is to use the CUPS web interface, as outlined in [this article](https://osxdaily.com/2011/01/20/show-print-history-mac/) from more than a decade ago. Basically just run `cupsctl WebInterface=yes` in the terminal and then open [http://localhost:631/jobs?which_jobs=all](http://localhost:631/jobs?which_jobs=all) in your browser to see your printing history:
 
-![CUPS web interface showing all printed files, along with their names, times, and other information.](./cups_web.png)
+![CUPS web interface showing all printed files, along with their names, times, and other information.](cups_web.png)
 
 To get more information about the printed files, the control files have to be parsed. They unfortunately don't use a common format or encoding, so I initially struggled with parsing these binary files. Luckily, as with almost anything, some people have already had the same issue and [asked about it on Stack Overflow](https://stackoverflow.com/q/53688075), which led me to discover [go-cups-control-files](https://github.com/ui-kreinhard/go-cups-control-files), an open-source Go library for parsing CUPS control files.
 
@@ -68,13 +68,13 @@ Yes and no. As explained above, when you print a file, CUPS stores its copy in a
 
 In my case, CUPS stored all control files of every file I've ever printed (dating years back) and about two thirds of those also had data files[^3]. But YMMV — when reading the comments on YouTube and Reddit, people encountered a range of scenarios:
 
-![Youtube comment stating all files were stored by CUPS](./cups_comment_1.png)
+![Youtube comment stating all files were stored by CUPS](cups_comment_1.png)
 
-![Youtube comment stating files were even copied from a previous Mac and error logs taking a lot of space](./cups_comment_2.png)
+![Youtube comment stating files were even copied from a previous Mac and error logs taking a lot of space](cups_comment_2.png)
 
-![Youtube comment stating files were only stored by CUPS for about two months](./cups_comment_3.png)
+![Youtube comment stating files were only stored by CUPS for about two months](cups_comment_3.png)
 
-![Reddit comment stating that the person didn't find any files stored by CUPS](./cups_comment_4.png)
+![Reddit comment stating that the person didn't find any files stored by CUPS](cups_comment_4.png)
 
 Why such diverse scenarios? What controls how long are CUPS files stored? The CUPS configuration files.
 

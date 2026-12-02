@@ -8,7 +8,7 @@ summary: "It has finally happened."
 topics: ["blogging", "introduction", "misc"]
 ---
 
-![I should buy a boat cat meme changed to "I should start a blog"](./cat_blog.jpg)
+![I should buy a boat cat meme changed to "I should start a blog"](cat_blog.jpg)
 
 It has finally happened.
 

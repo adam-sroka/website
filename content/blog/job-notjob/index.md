@@ -22,7 +22,7 @@ Obviously, this wasn't working well, and I was actually doing little more progre
 
 I can trace this to a particular week during the aforementioned project when I flipped a switch and realised that it just isn't going to get any better by me spending all the time in the office, and finally set clear boundaries. I told myself I will leave work before 7pm every day, and don't work on the weekends. To aid this, I also made it a rule to leave my work laptop in the office, which I've since followed quite well, and it has manifested in how my contribution (commit) history looks:
 
-![Commits change](./commits_change.png "No-work weekends visualised!")
+![Commits change](commits_change.png "No-work weekends visualised!")
 
 This is when things actually started improving. I started getting more done in normal hours, and I relaxed more outside of work (weekends, in particular, improved tremendously), which again made it better at work. It obviously isn't a silver bullet, and there are still days where I'm less productive than I'd like, but it has helped me a lot. I also realise that being able to set boundaries as clear as this and leave laptop at work is a privilege — things like having kids and/or working from home make this much trickier, but I'd still encourage people to try to set boundaries and rules to aid sticking to them.
 
