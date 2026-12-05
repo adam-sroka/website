@@ -16,7 +16,7 @@ dateFormat = "2 January 2006"
 [params.author]
 name = "Adam Sroka"
 image = "img/photo.jpg"
-headline = "Welcome to my little corner of the Internet!"
+headline = "Recovering from the hard lesson of the Internet"
 # TODO: bio, prolly not needed as footers disabled
 # bio = "A little bit about you - Displayed in article footers"
 links = [
