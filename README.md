@@ -73,7 +73,7 @@ If Hugo fails to build locally or on statichost, try `make build` first to (hope
 
 To upgrade the version of Congo, first see the docs [here](https://jpanther.github.io/congo/docs/installation/#update-using-hugo) and make sure to read the [release notes of Congo](https://github.com/jpanther/congo/releases) for announcements and breaking changes.
 
-Then run:
+Then update the `hugomods/hugo` image tag in `statichost.yml` to a newer version supported by the given Congo release (if necessary) and run:
 
 ```sh
 make update-modules
@@ -82,8 +82,10 @@ make serve
 ```
 
 and check it for breakage (I know, lack of tests).
-Make sure to check the compatible Hugo versions for the given Congo release and adjust the Docker image of Hugo accordingly.
-Lastly, if everything looks good, commit the updated [go.mod](/go.mod), [go.sum](/go.sum), and potentially [statichost.yml](/statichost.yml) files and push!
+
+Then check the output of `make build` to see which `go version` the new image uses, change it in [go.mod](/go.mod), and also potentially adjust the `min` Hugo version in the site config's [module.toml](/config/_default/module.toml).
+
+Lastly, if everything looks good, commit the updated [go.mod](/go.mod), [go.sum](/go.sum), and potentially [statichost.yml](/statichost.yml) and [module.toml](/config/_default/module.toml) files and push!
 
 ## TODOs
 
