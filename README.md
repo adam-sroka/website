@@ -45,15 +45,27 @@ docker volume rm website-build-cache
 
 ## Writing Posts
 
+### Blog
+
+To create a new blank blog post named `my-post` in the `/blog`, run:
+
+```sh
+hugo new content blog/my-post
+```
+
+Make sure to set the `url` to something nice and short, and ideally also choose a cover image by setting `cover`, `images`, `coverAlt`, and potentially also the `coverCaption` in the front matter. Using a cover image includes it in shared link previews but not in pages such as `/blog` or the main page under the apex domain.
+
+Once the blog post is published and ready, you can create a short social-media feed post using the full URL of the blog post at its end, which will then generate the feed post's `social.txt` linking the blog post. See [slop](/content/blog/slop/) and [slop-post](/content/feed/slop-post/) for an example.
+
 ### Feed
 
-To create a new blank short-form social-media-styled post named `my-post` to the `/feed`, run:
+To create a new blank short-form social-media-styled post named `my-post` in the `/feed`, run:
 
 ```sh
 hugo new content feed/my-post
 ```
 
-Then, fill out the post, while making sure it's below 280 characters (including links and hashtags); just run `make build` to check, as the build will fail otherwise.
+Then, fill out the post, while making sure it's below 280 characters (including links and hashtags); just run `make build` to check, as the build will fail otherwise. Also set the `url` in the front matter to something nice and short if the feed post warrants it.
 
 Afterwards, commit and push the post up, then post it to whichever social media you deem worthy, and lastly update the `syndication` links to the URLs of those posts, and commit and push again.
 
