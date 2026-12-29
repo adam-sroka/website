@@ -1,6 +1,6 @@
 {{- /* Custom feed output format template to generate social-media-compliant posts */ -}}
 
-{{- /* The limiting factor in terms of post length is Twi*tter, so use it's max post and URL length values  */ -}}
+{{- /* The limiting factor in terms of post length is Twi*tter, so use its max post and URL length values  */ -}}
 {{- $maxPostLength := 280 -}}
 {{- $urlLength := 23 -}}
 
@@ -10,7 +10,17 @@
   {{- errorf "%s: Anchor links are not supported on social-media, use bare URLs: %s" $.File.Path (delimit $links ", ") -}}
 {{- end -}}
 
-{{- $parts := slice (trim (htmlUnescape .Plain) "\n ") -}}
+{{- /* When linking a /blog post URL at the end of a /feed post, don't override it */ -}}
+{{- $text := trim (htmlUnescape .Plain) "\n " -}}
+{{- $url := .Permalink -}}
+{{- $lines := split $text "\n" -}}
+{{- $last := index (last 1 $lines) 0 -}}
+{{- if and (gt (len $lines) 1) (hasPrefix $last site.BaseURL) (not (strings.Contains $last " ")) -}}
+  {{- $url = $last -}}
+  {{- $text = trim (delimit (first (sub (len $lines) 1) $lines) "\n") "\n " -}}
+{{- end -}}
+
+{{- $parts := slice $text -}}
 {{- with .Params.topics -}}
   {{- $parts = $parts | append (delimit (apply . "printf" "#%s" ".") " ") -}}
 {{- end -}}
@@ -28,4 +38,4 @@
 {{- end -}}
 
 {{- with $todos }}{{ . }}{{ "\n" }}{{ end -}}
-{{- $body }}{{ .Permalink -}}
+{{- $body }}{{ $url -}}
