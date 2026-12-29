@@ -1,5 +1,5 @@
 # Extended Hugo docker image taken from https://hugomods.com/docs/docker/#image-tags
-image: hugomods/hugo:go-git-0.146.0
+image: hugomods/hugo:go-git-0.165.0
 # Build command
 command: sh ./scripts/build.sh
 # Build output directory to deploy

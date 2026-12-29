@@ -8,7 +8,10 @@ defaultContentLanguage = "en"
 enableRobotsTXT = true
 pagerSize = 10
 
-[imaging]
+[imaging.jpeg]
+  quality = 90
+
+[imaging.webp]
   quality = 90
 
 [outputs]
