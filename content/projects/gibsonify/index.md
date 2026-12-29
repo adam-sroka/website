@@ -6,7 +6,7 @@ summary: "Gibsonify is a mobile app that helps NGOs tackling malnutrition collec
 topics: ["flutter", "dart", "android", "nutrition", "non-profit", open-source]
 # description: ""
 build:
-  render: "false"
+  render: link
   list: "local"
 ---
 
