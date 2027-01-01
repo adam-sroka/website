@@ -20,13 +20,13 @@
   {{- $text = trim (delimit (first (sub (len $lines) 1) $lines) "\n") "\n " -}}
 {{- end -}}
 
-{{- $parts := slice $text -}}
+{{- $body := printf "%s\n\n%s" $text $url -}}
+{{- $length := add (strings.RuneCount $text) (add 2 $urlLength) -}}
 {{- with .Params.topics -}}
-  {{- $parts = $parts | append (delimit (apply . "printf" "#%s" ".") " ") -}}
+  {{- $tags := delimit (apply . "printf" "#%s" ".") " " -}}
+  {{- $body = printf "%s\n\n%s" $body $tags -}}
+  {{- $length = add $length (add 2 (strings.RuneCount $tags)) -}}
 {{- end -}}
-{{- $body := printf "%s\n\n" (delimit $parts "\n\n") -}}
-
-{{- $length := add (strings.RuneCount $body) $urlLength -}}
 {{- if gt $length $maxPostLength -}}
   {{- errorf "%s: social post is %d characters, over %d" .File.Path $length $maxPostLength -}}
 {{- end -}}
@@ -38,4 +38,4 @@
 {{- end -}}
 
 {{- with $todos }}{{ . }}{{ "\n" }}{{ end -}}
-{{- $body }}{{ $url -}}
+{{- $body -}}
