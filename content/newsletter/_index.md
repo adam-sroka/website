@@ -1,6 +1,6 @@
 ---
 title: "Newsletter"
-description: "My newsletter"
+description: "Adam's Newsletter"
 cascade:
   showReadingTime: true
   showTableOfContents: true
